@@ -1,0 +1,21 @@
+# Core Big Data & Streaming
+pyspark==3.5.1
+kafka-python==2.0.2
+
+# Database & Serving Layer
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.30
+
+# Web Dashboard & API
+streamlit>=1.35.0
+plotly>=5.22.0
+fastapi>=0.111.0
+uvicorn>=0.30.0
+
+# Data Science & Utilities
+pandas>=2.2.0
+numpy>=1.26.0
+python-dotenv>=1.0.1
+requests>=2.31.0
+holidays>=0.49
+

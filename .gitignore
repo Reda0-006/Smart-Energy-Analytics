@@ -1,0 +1,33 @@
+# Environment & secrets (personal/local config)
+.env
+.env.local
+.env.*.local
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node / Bun / Frontend build artifacts
+tower-energy-twin-main/node_modules/
+tower-energy-twin-main/.output/
+tower-energy-twin-main/.wrangler/
+tower-energy-twin-main/.nitro/
+tower-energy-twin-main/dist/
+
+# Large raw datasets (>100MB GitHub limit) & unused archives
+electricityloaddiagrams20112014/
+archive/
+
+# Legacy Streamlit app (replaced by Tower Energy Twin :3000)
+dashboard/
+
+# Logs, IDE & OS files
+*.log
+*.tmp
+.DS_Store
+.vscode/
+.idea/
