@@ -1,0 +1,371 @@
+client_id,client_type,surface_m2,contracted_power_kw,alert_threshold_kw,region,installation_date
+MT_001,Commerce,364,47.6,40.0,Lisboa Norte,2010-04-01
+MT_002,Commerce,478,56.9,47.8,Lisboa Sul,2008-11-01
+MT_003,Bureaux / Tertiaire,3233,186.8,156.9,Lisboa Norte,2011-01-01
+MT_004,Établissement Public / École,3244,259.1,217.7,Lisboa Norte,2009-04-01
+MT_005,Bureaux / Tertiaire,3069,131.1,110.1,Coimbra,2008-09-01
+MT_006,Hôpital / Santé,11257,401.8,337.5,Braga,2011-04-01
+MT_007,Commerce,709,54.4,45.7,Coimbra,2010-01-01
+MT_008,Hôpital / Santé,10615,555.6,466.7,Braga,2011-06-01
+MT_009,Bureaux / Tertiaire,2138,168.3,141.3,Lisboa Sul,2009-06-01
+MT_010,Établissement Public / École,3837,200.3,168.2,Lisboa Norte,2011-02-01
+MT_011,Bureaux / Tertiaire,2470,95.9,80.6,Faro,2010-10-01
+MT_012,Hôpital / Santé,12333,406.9,341.8,Faro,2008-12-01
+MT_013,Établissement Public / École,6763,248.8,209.0,Coimbra,2008-07-01
+MT_014,Bureaux / Tertiaire,1322,138.0,115.9,Coimbra,2010-11-01
+MT_015,Bureaux / Tertiaire,2481,118.2,99.3,Coimbra,2009-12-01
+MT_016,Bureaux / Tertiaire,1284,94.7,79.5,Lisboa Norte,2009-05-01
+MT_017,Bureaux / Tertiaire,1326,98.8,83.0,Faro,2009-02-01
+MT_018,Hôpital / Santé,14227,666.9,560.2,Porto Centro,2011-11-01
+MT_019,Commerce,623,20.1,16.9,Lisboa Sul,2010-06-01
+MT_020,Bureaux / Tertiaire,1858,96.9,81.4,Braga,2010-12-01
+MT_021,Hôpital / Santé,19199,592.3,497.5,Braga,2008-10-01
+MT_022,Bureaux / Tertiaire,1700,79.4,66.7,Coimbra,2009-03-01
+MT_023,Commerce,723,30.5,25.6,Setúbal,2010-11-01
+MT_024,Bureaux / Tertiaire,3281,76.3,64.1,Lisboa Sul,2010-01-01
+MT_025,Hôpital / Santé,11752,531.5,446.5,Faro,2008-06-01
+MT_026,Commerce,660,59.3,49.8,Porto Centro,2008-04-01
+MT_027,Commerce,572,54.0,45.4,Lisboa Sul,2011-07-01
+MT_028,Bureaux / Tertiaire,2879,163.6,137.4,Lisboa Sul,2010-03-01
+MT_029,Bureaux / Tertiaire,2010,164.4,138.1,Braga,2010-12-01
+MT_030,Bureaux / Tertiaire,3394,120.3,101.1,Setúbal,2011-06-01
+MT_031,Établissement Public / École,4796,191.2,160.6,Lisboa Sul,2011-02-01
+MT_032,Bureaux / Tertiaire,1192,76.7,64.4,Faro,2008-03-01
+MT_033,Bureaux / Tertiaire,1655,97.0,81.5,Faro,2011-10-01
+MT_034,Bureaux / Tertiaire,1260,65.5,55.0,Setúbal,2011-10-01
+MT_035,Établissement Public / École,6834,263.7,221.5,Coimbra,2010-09-01
+MT_036,Bureaux / Tertiaire,1047,159.2,133.7,Braga,2008-11-01
+MT_037,Établissement Public / École,7398,309.5,260.0,Faro,2010-11-01
+MT_038,Établissement Public / École,5786,279.8,235.0,Lisboa Norte,2010-07-01
+MT_039,Bureaux / Tertiaire,1647,91.0,76.5,Setúbal,2008-12-01
+MT_040,Établissement Public / École,5157,312.5,262.5,Coimbra,2009-09-01
+MT_041,Établissement Public / École,3871,191.8,161.1,Faro,2010-11-01
+MT_042,Bureaux / Tertiaire,3079,101.7,85.4,Coimbra,2009-03-01
+MT_043,Industrie Légère,27252,2585.2,2171.6,Faro,2009-09-01
+MT_044,Bureaux / Tertiaire,3172,82.2,69.0,Lisboa Norte,2010-08-01
+MT_045,Établissement Public / École,3159,243.2,204.3,Lisboa Norte,2010-05-01
+MT_046,Établissement Public / École,4961,349.5,293.6,Lisboa Norte,2009-10-01
+MT_047,Bureaux / Tertiaire,1322,66.9,56.2,Lisboa Norte,2011-02-01
+MT_048,Commerce,795,42.5,35.7,Faro,2009-03-01
+MT_049,Industrie Légère,36618,1942.9,1632.1,Setúbal,2009-05-01
+MT_050,Hôpital / Santé,16645,413.7,347.5,Faro,2011-04-01
+MT_051,Bureaux / Tertiaire,3208,148.8,125.0,Faro,2009-12-01
+MT_052,Bureaux / Tertiaire,2276,80.1,67.2,Setúbal,2010-08-01
+MT_053,Bureaux / Tertiaire,3119,163.0,137.0,Setúbal,2008-04-01
+MT_054,Bureaux / Tertiaire,1920,128.1,107.6,Lisboa Norte,2010-01-01
+MT_055,Bureaux / Tertiaire,3409,83.0,69.7,Coimbra,2009-10-01
+MT_056,Bureaux / Tertiaire,1902,82.1,68.9,Lisboa Norte,2008-12-01
+MT_057,Bureaux / Tertiaire,1241,94.8,79.6,Lisboa Sul,2008-01-01
+MT_058,Établissement Public / École,5706,240.6,202.1,Lisboa Norte,2009-05-01
+MT_059,Établissement Public / École,6976,260.1,218.5,Lisboa Sul,2009-12-01
+MT_060,Commerce,734,59.2,49.7,Lisboa Sul,2011-07-01
+MT_061,Établissement Public / École,4559,225.9,189.7,Lisboa Norte,2008-11-01
+MT_062,Bureaux / Tertiaire,2765,144.2,121.1,Porto Centro,2011-07-01
+MT_063,Commerce,728,58.7,49.3,Faro,2008-11-01
+MT_064,Industrie Légère,36412,3493.6,2934.6,Braga,2008-01-01
+MT_065,Bureaux / Tertiaire,2649,142.9,120.0,Braga,2010-02-01
+MT_066,Bureaux / Tertiaire,2018,127.1,106.7,Lisboa Sul,2009-09-01
+MT_067,Hôpital / Santé,15350,516.2,433.6,Lisboa Sul,2011-03-01
+MT_068,Hôpital / Santé,12563,580.0,487.2,Setúbal,2009-02-01
+MT_069,Hôpital / Santé,15260,382.9,321.6,Faro,2008-01-01
+MT_070,Bureaux / Tertiaire,3214,88.2,74.1,Faro,2008-02-01
+MT_071,Bureaux / Tertiaire,1968,92.5,77.7,Lisboa Sul,2011-08-01
+MT_072,Établissement Public / École,6943,222.2,186.6,Lisboa Sul,2011-01-01
+MT_073,Bureaux / Tertiaire,1674,153.4,128.9,Setúbal,2008-07-01
+MT_074,Établissement Public / École,5172,247.0,207.5,Faro,2011-05-01
+MT_075,Bureaux / Tertiaire,2732,134.5,113.0,Braga,2011-03-01
+MT_076,Bureaux / Tertiaire,1777,146.8,123.3,Porto Centro,2009-01-01
+MT_077,Bureaux / Tertiaire,3372,108.2,90.9,Braga,2008-12-01
+MT_078,Bureaux / Tertiaire,2284,92.2,77.5,Lisboa Norte,2008-10-01
+MT_079,Bureaux / Tertiaire,2952,139.1,116.8,Coimbra,2009-01-01
+MT_080,Commerce,770,41.9,35.2,Lisboa Norte,2009-02-01
+MT_081,Établissement Public / École,7874,220.6,185.3,Lisboa Norte,2009-07-01
+MT_082,Bureaux / Tertiaire,1491,96.3,80.9,Coimbra,2009-10-01
+MT_083,Bureaux / Tertiaire,3435,160.7,135.0,Lisboa Norte,2008-07-01
+MT_084,Industrie Légère,36540,751.6,631.3,Coimbra,2010-05-01
+MT_085,Établissement Public / École,4673,255.4,214.6,Braga,2010-04-01
+MT_086,Industrie Légère,23703,1157.9,972.6,Setúbal,2009-11-01
+MT_087,Établissement Public / École,5457,323.2,271.5,Setúbal,2010-02-01
+MT_088,Hôpital / Santé,8152,555.6,466.7,Setúbal,2008-02-01
+MT_089,Hôpital / Santé,16808,525.8,441.7,Lisboa Sul,2010-03-01
+MT_090,Hôpital / Santé,13718,424.2,356.3,Lisboa Norte,2009-06-01
+MT_091,Établissement Public / École,5334,361.9,304.0,Lisboa Sul,2011-09-01
+MT_092,Établissement Public / École,5478,189.5,159.2,Coimbra,2008-11-01
+MT_093,Établissement Public / École,7543,331.2,278.2,Porto Centro,2008-03-01
+MT_094,Établissement Public / École,5166,302.6,254.1,Lisboa Norte,2008-12-01
+MT_095,Bureaux / Tertiaire,3266,123.1,103.4,Lisboa Sul,2010-05-01
+MT_096,Commerce,465,46.4,39.0,Braga,2010-04-01
+MT_097,Hôpital / Santé,19263,593.5,498.5,Braga,2010-09-01
+MT_098,Industrie Légère,31008,2178.7,1830.1,Porto Centro,2008-02-01
+MT_099,Industrie Légère,35784,5283.2,4437.9,Setúbal,2010-01-01
+MT_100,Établissement Public / École,3029,342.9,288.0,Porto Centro,2009-11-01
+MT_101,Industrie Légère,23583,3236.1,2718.3,Lisboa Sul,2011-09-01
+MT_102,Industrie Légère,38123,3489.1,2930.8,Setúbal,2008-02-01
+MT_103,Industrie Légère,17465,3093.2,2598.3,Braga,2009-09-01
+MT_104,Industrie Légère,16180,2264.9,1902.5,Faro,2010-10-01
+MT_105,Industrie Légère,33105,854.3,717.6,Lisboa Sul,2011-03-01
+MT_106,Bureaux / Tertiaire,1171,161.4,135.6,Porto Centro,2010-01-01
+MT_107,Commerce,616,59.7,50.2,Lisboa Sul,2009-11-01
+MT_108,Bureaux / Tertiaire,1421,159.3,133.8,Porto Centro,2011-10-01
+MT_109,Établissement Public / École,4266,266.0,223.4,Lisboa Sul,2009-03-01
+MT_110,Bureaux / Tertiaire,2688,155.4,130.6,Lisboa Norte,2009-12-01
+MT_111,Bureaux / Tertiaire,2360,187.1,157.2,Faro,2011-11-01
+MT_112,Bureaux / Tertiaire,2016,121.2,101.8,Porto Centro,2009-12-01
+MT_113,Bureaux / Tertiaire,1442,85.7,72.0,Setúbal,2008-08-01
+MT_114,Industrie Légère,22288,761.6,639.7,Lisboa Sul,2011-06-01
+MT_115,Bureaux / Tertiaire,2250,93.7,78.7,Faro,2009-04-01
+MT_116,Bureaux / Tertiaire,1096,124.1,104.3,Braga,2009-07-01
+MT_117,Commerce,586,55.0,46.2,Porto Centro,2008-05-01
+MT_118,Établissement Public / École,5876,272.3,228.7,Braga,2011-11-01
+MT_119,Établissement Public / École,7392,294.5,247.4,Porto Centro,2008-02-01
+MT_120,Bureaux / Tertiaire,2069,104.8,88.0,Lisboa Sul,2010-01-01
+MT_121,Hôpital / Santé,9776,498.3,418.5,Coimbra,2011-06-01
+MT_122,Bureaux / Tertiaire,2284,80.9,68.0,Setúbal,2008-07-01
+MT_123,Établissement Public / École,7723,219.5,184.4,Lisboa Sul,2010-01-01
+MT_124,Hôpital / Santé,19612,663.9,557.7,Setúbal,2008-09-01
+MT_125,Bureaux / Tertiaire,3205,96.9,81.4,Braga,2009-06-01
+MT_126,Bureaux / Tertiaire,2766,127.3,106.9,Lisboa Norte,2010-10-01
+MT_127,Bureaux / Tertiaire,2285,177.4,149.0,Braga,2008-12-01
+MT_128,Industrie Légère,44492,928.9,780.3,Porto Centro,2010-11-01
+MT_129,Établissement Public / École,6345,349.3,293.4,Porto Centro,2011-12-01
+MT_130,Industrie Légère,24688,755.5,634.6,Coimbra,2009-04-01
+MT_131,Industrie Légère,28777,859.4,721.9,Braga,2011-11-01
+MT_132,Bureaux / Tertiaire,1712,138.8,116.6,Coimbra,2010-07-01
+MT_133,Commerce,250,25.2,21.2,Porto Centro,2010-04-01
+MT_134,Commerce,690,60.7,51.0,Faro,2010-08-01
+MT_135,Bureaux / Tertiaire,2809,86.0,72.2,Setúbal,2009-09-01
+MT_136,Établissement Public / École,6876,325.3,273.2,Faro,2009-11-01
+MT_137,Établissement Public / École,3694,206.0,173.1,Porto Centro,2010-02-01
+MT_138,Établissement Public / École,4924,287.8,241.8,Braga,2010-04-01
+MT_139,Industrie Légère,41429,949.8,797.9,Lisboa Sul,2009-01-01
+MT_140,Hôpital / Santé,8757,436.4,366.6,Lisboa Sul,2011-10-01
+MT_141,Bureaux / Tertiaire,1298,77.0,64.7,Setúbal,2011-11-01
+MT_142,Établissement Public / École,7715,258.3,217.0,Lisboa Sul,2011-08-01
+MT_143,Hôpital / Santé,14547,426.7,358.4,Lisboa Sul,2009-11-01
+MT_144,Établissement Public / École,3045,300.8,252.7,Faro,2008-07-01
+MT_145,Bureaux / Tertiaire,1896,123.3,103.6,Lisboa Sul,2011-01-01
+MT_146,Bureaux / Tertiaire,3283,134.3,112.8,Lisboa Sul,2008-08-01
+MT_147,Industrie Légère,19369,4634.1,3892.7,Faro,2011-11-01
+MT_148,Hôpital / Santé,16702,580.9,488.0,Coimbra,2010-08-01
+MT_149,Commerce,766,43.2,36.3,Setúbal,2011-03-01
+MT_150,Commerce,736,58.1,48.8,Setúbal,2010-04-01
+MT_151,Établissement Public / École,5271,361.3,303.5,Faro,2011-11-01
+MT_152,Industrie Légère,22839,1926.1,1618.0,Porto Centro,2011-02-01
+MT_153,Hôpital / Santé,19690,406.6,341.6,Porto Centro,2009-05-01
+MT_154,Bureaux / Tertiaire,2375,64.7,54.3,Porto Centro,2008-03-01
+MT_155,Hôpital / Santé,10471,552.1,463.8,Lisboa Sul,2011-12-01
+MT_156,Établissement Public / École,4251,218.4,183.4,Braga,2009-02-01
+MT_157,Industrie Légère,28594,5850.1,4914.1,Setúbal,2010-09-01
+MT_158,Établissement Public / École,6816,241.9,203.2,Setúbal,2008-04-01
+MT_159,Établissement Public / École,6441,204.4,171.7,Setúbal,2008-10-01
+MT_160,Bureaux / Tertiaire,2558,73.5,61.7,Setúbal,2008-06-01
+MT_161,Industrie Légère,24784,3283.2,2757.9,Faro,2011-07-01
+MT_162,Hôpital / Santé,16818,733.0,615.7,Braga,2009-08-01
+MT_163,Industrie Légère,22190,5207.4,4374.2,Porto Centro,2011-08-01
+MT_164,Établissement Public / École,3237,306.7,257.7,Setúbal,2010-11-01
+MT_165,Établissement Public / École,6312,188.2,158.1,Braga,2009-08-01
+MT_166,Industrie Légère,19182,2579.3,2166.6,Coimbra,2008-07-01
+MT_167,Bureaux / Tertiaire,3424,177.3,148.9,Coimbra,2008-02-01
+MT_168,Établissement Public / École,6511,319.6,268.4,Lisboa Sul,2011-03-01
+MT_169,Bureaux / Tertiaire,1205,82.5,69.3,Porto Centro,2011-06-01
+MT_170,Établissement Public / École,4733,284.2,238.7,Setúbal,2010-06-01
+MT_171,Hôpital / Santé,14211,500.5,420.4,Porto Centro,2011-05-01
+MT_172,Établissement Public / École,3670,292.8,246.0,Setúbal,2008-12-01
+MT_173,Bureaux / Tertiaire,3209,155.4,130.5,Lisboa Norte,2010-04-01
+MT_174,Hôpital / Santé,18651,390.0,327.6,Lisboa Norte,2008-01-01
+MT_175,Hôpital / Santé,12051,412.0,346.1,Lisboa Sul,2008-10-01
+MT_176,Bureaux / Tertiaire,1624,181.3,152.3,Lisboa Sul,2009-08-01
+MT_177,Établissement Public / École,3937,367.4,308.6,Coimbra,2009-08-01
+MT_178,Industrie Légère,37920,1012.8,850.8,Porto Centro,2010-03-01
+MT_179,Bureaux / Tertiaire,3481,182.8,153.5,Coimbra,2008-03-01
+MT_180,Établissement Public / École,5548,357.1,299.9,Lisboa Norte,2008-05-01
+MT_181,Établissement Public / École,7716,299.3,251.4,Braga,2011-07-01
+MT_182,Bureaux / Tertiaire,1812,115.8,97.3,Lisboa Norte,2009-02-01
+MT_183,Bureaux / Tertiaire,2235,180.5,151.6,Faro,2008-10-01
+MT_184,Établissement Public / École,3336,201.6,169.4,Porto Centro,2011-11-01
+MT_185,Bureaux / Tertiaire,2517,178.5,149.9,Lisboa Norte,2010-01-01
+MT_186,Industrie Légère,42838,1250.0,1050.0,Setúbal,2011-02-01
+MT_187,Établissement Public / École,6551,199.5,167.6,Porto Centro,2011-12-01
+MT_188,Bureaux / Tertiaire,1626,83.7,70.3,Setúbal,2009-12-01
+MT_189,Industrie Légère,32096,1004.5,843.8,Braga,2010-10-01
+MT_190,Industrie Légère,41483,944.3,793.2,Coimbra,2011-08-01
+MT_191,Industrie Légère,29272,5009.0,4207.6,Faro,2010-06-01
+MT_192,Industrie Légère,42908,1085.9,912.2,Lisboa Sul,2008-05-01
+MT_193,Industrie Légère,43889,780.3,655.5,Setúbal,2009-08-01
+MT_194,Industrie Légère,33672,7293.4,6126.5,Coimbra,2011-06-01
+MT_195,Industrie Légère,15940,1108.3,931.0,Setúbal,2010-03-01
+MT_196,Industrie Légère,30976,58072.9,48781.2,Lisboa Sul,2010-05-01
+MT_197,Établissement Public / École,5788,352.0,295.7,Porto Centro,2010-09-01
+MT_198,Hôpital / Santé,8166,606.8,509.7,Coimbra,2009-02-01
+MT_199,Industrie Légère,22908,1181.2,992.2,Braga,2011-08-01
+MT_200,Industrie Légère,33192,2023.7,1699.9,Faro,2009-12-01
+MT_201,Hôpital / Santé,15800,695.7,584.4,Braga,2011-08-01
+MT_202,Hôpital / Santé,8282,573.2,481.5,Lisboa Norte,2010-04-01
+MT_203,Industrie Légère,28251,1227.2,1030.8,Braga,2009-05-01
+MT_204,Industrie Légère,36756,1938.4,1628.3,Coimbra,2010-08-01
+MT_205,Industrie Légère,33136,1046.1,878.7,Coimbra,2010-07-01
+MT_206,Hôpital / Santé,17017,512.6,430.6,Porto Centro,2010-12-01
+MT_207,Industrie Légère,29868,2226.2,1870.0,Porto Centro,2010-05-01
+MT_208,Industrie Légère,22554,17636.6,14814.7,Lisboa Norte,2009-06-01
+MT_209,Industrie Légère,18917,1435.5,1205.9,Braga,2009-04-01
+MT_210,Industrie Légère,22090,1779.7,1495.0,Braga,2011-05-01
+MT_211,Hôpital / Santé,19871,443.1,372.2,Coimbra,2010-02-01
+MT_212,Industrie Légère,42283,765.5,643.0,Lisboa Sul,2010-04-01
+MT_213,Industrie Légère,26825,2928.4,2459.9,Lisboa Sul,2010-01-01
+MT_214,Industrie Légère,38200,1164.7,978.4,Coimbra,2009-05-01
+MT_215,Industrie Légère,16491,979.6,822.8,Lisboa Norte,2010-12-01
+MT_216,Industrie Légère,19137,5386.2,4524.4,Braga,2011-02-01
+MT_217,Hôpital / Santé,8200,617.3,518.5,Coimbra,2010-08-01
+MT_218,Industrie Légère,30686,2783.6,2338.2,Setúbal,2010-03-01
+MT_219,Industrie Légère,16683,1508.1,1266.8,Porto Centro,2011-02-01
+MT_220,Industrie Légère,41939,8212.0,6898.1,Lisboa Norte,2011-08-01
+MT_221,Hôpital / Santé,9213,431.4,362.4,Coimbra,2008-03-01
+MT_222,Industrie Légère,19888,2450.0,2058.0,Faro,2010-02-01
+MT_223,Industrie Légère,23132,1833.3,1540.0,Lisboa Norte,2011-10-01
+MT_224,Industrie Légère,34533,8281.0,6956.0,Faro,2009-09-01
+MT_225,Industrie Légère,27464,823.5,691.7,Setúbal,2011-05-01
+MT_226,Industrie Légère,43185,1194.7,1003.6,Coimbra,2011-05-01
+MT_227,Hôpital / Santé,17316,673.0,565.3,Coimbra,2008-10-01
+MT_228,Industrie Légère,39251,12631.6,10610.5,Lisboa Norte,2009-11-01
+MT_229,Industrie Légère,21914,1933.9,1624.5,Porto Centro,2008-03-01
+MT_230,Établissement Public / École,4964,269.8,226.6,Lisboa Sul,2008-03-01
+MT_231,Industrie Légère,15087,1793.0,1506.1,Setúbal,2011-12-01
+MT_232,Établissement Public / École,7864,229.7,193.0,Setúbal,2010-01-01
+MT_233,Hôpital / Santé,11792,394.7,331.6,Porto Centro,2010-12-01
+MT_234,Établissement Public / École,6719,226.7,190.4,Lisboa Norte,2009-05-01
+MT_235,Industrie Légère,40815,1959.9,1646.3,Faro,2009-07-01
+MT_236,Hôpital / Santé,9880,400.5,336.4,Coimbra,2009-11-01
+MT_237,Établissement Public / École,4220,208.8,175.4,Porto Centro,2009-02-01
+MT_238,Industrie Légère,16954,1161.2,975.4,Lisboa Sul,2010-10-01
+MT_239,Établissement Public / École,7662,285.4,239.7,Porto Centro,2011-02-01
+MT_240,Industrie Légère,30358,934.1,784.6,Braga,2010-12-01
+MT_241,Industrie Légère,28189,5833.3,4900.0,Porto Centro,2011-08-01
+MT_242,Hôpital / Santé,9317,491.7,413.0,Coimbra,2008-07-01
+MT_243,Établissement Public / École,5640,345.1,289.9,Coimbra,2010-01-01
+MT_244,Hôpital / Santé,9496,392.6,329.8,Lisboa Sul,2008-11-01
+MT_245,Hôpital / Santé,12415,406.5,341.4,Coimbra,2008-03-01
+MT_246,Industrie Légère,30417,1509.5,1268.0,Coimbra,2011-05-01
+MT_247,Industrie Légère,20947,1653.1,1388.6,Coimbra,2011-11-01
+MT_248,Hôpital / Santé,16056,511.3,429.5,Lisboa Norte,2011-06-01
+MT_249,Bureaux / Tertiaire,2672,183.6,154.3,Porto Centro,2010-11-01
+MT_250,Établissement Public / École,3856,206.1,173.2,Faro,2009-06-01
+MT_251,Bureaux / Tertiaire,2686,169.7,142.5,Braga,2011-05-01
+MT_252,Hôpital / Santé,18855,560.0,470.4,Setúbal,2008-08-01
+MT_253,Industrie Légère,17885,900.6,756.5,Porto Centro,2010-06-01
+MT_254,Hôpital / Santé,9899,544.9,457.7,Faro,2011-09-01
+MT_255,Industrie Légère,42031,1524.9,1280.9,Lisboa Norte,2011-07-01
+MT_256,Établissement Public / École,3444,336.5,282.7,Lisboa Sul,2010-10-01
+MT_257,Établissement Public / École,7083,335.8,282.1,Braga,2011-01-01
+MT_258,Établissement Public / École,4667,276.0,231.8,Porto Centro,2009-05-01
+MT_259,Hôpital / Santé,15178,401.7,337.4,Braga,2011-02-01
+MT_260,Hôpital / Santé,8472,437.3,367.3,Braga,2009-12-01
+MT_261,Établissement Public / École,4297,193.2,162.3,Porto Centro,2008-09-01
+MT_262,Hôpital / Santé,14684,467.4,392.6,Lisboa Norte,2009-02-01
+MT_263,Hôpital / Santé,15560,538.1,452.0,Lisboa Norte,2009-08-01
+MT_264,Hôpital / Santé,19740,484.1,406.7,Porto Centro,2010-07-01
+MT_265,Hôpital / Santé,15905,383.3,321.9,Setúbal,2009-08-01
+MT_266,Hôpital / Santé,17031,590.8,496.3,Lisboa Sul,2011-04-01
+MT_267,Bureaux / Tertiaire,3455,175.5,147.5,Coimbra,2009-02-01
+MT_268,Hôpital / Santé,12526,712.3,598.4,Faro,2011-06-01
+MT_269,Industrie Légère,40811,1792.5,1505.7,Coimbra,2010-01-01
+MT_270,Bureaux / Tertiaire,2158,176.5,148.2,Braga,2010-10-01
+MT_271,Établissement Public / École,7750,348.1,292.4,Braga,2011-03-01
+MT_272,Établissement Public / École,6658,326.9,274.6,Coimbra,2011-06-01
+MT_273,Industrie Légère,25893,1377.6,1157.2,Coimbra,2011-08-01
+MT_274,Hôpital / Santé,13272,687.4,577.4,Faro,2009-12-01
+MT_275,Établissement Public / École,4956,326.5,274.2,Coimbra,2011-04-01
+MT_276,Industrie Légère,43049,4536.5,3810.7,Faro,2011-01-01
+MT_277,Établissement Public / École,5606,223.4,187.7,Braga,2011-12-01
+MT_278,Établissement Public / École,6123,204.0,171.3,Setúbal,2009-08-01
+MT_279,Industrie Légère,16213,26767.7,22484.9,Lisboa Sul,2010-02-01
+MT_280,Hôpital / Santé,15213,692.3,581.6,Lisboa Norte,2011-01-01
+MT_281,Établissement Public / École,4180,290.4,243.9,Setúbal,2009-02-01
+MT_282,Établissement Public / École,6846,232.6,195.4,Faro,2010-06-01
+MT_283,Hôpital / Santé,18211,535.0,449.4,Braga,2011-11-01
+MT_284,Établissement Public / École,3657,200.7,168.5,Faro,2010-11-01
+MT_285,Établissement Public / École,7371,234.5,197.0,Setúbal,2010-11-01
+MT_286,Établissement Public / École,6997,273.3,229.5,Faro,2008-10-01
+MT_287,Hôpital / Santé,9121,402.7,338.3,Lisboa Sul,2010-04-01
+MT_288,Établissement Public / École,3740,331.3,278.3,Setúbal,2008-11-01
+MT_289,Établissement Public / École,3823,206.8,173.7,Setúbal,2009-12-01
+MT_290,Industrie Légère,24812,1802.4,1514.0,Lisboa Norte,2008-06-01
+MT_291,Établissement Public / École,3459,232.3,195.2,Porto Centro,2010-06-01
+MT_292,Hôpital / Santé,15056,617.2,518.4,Lisboa Sul,2009-09-01
+MT_293,Établissement Public / École,6375,217.4,182.6,Coimbra,2009-03-01
+MT_294,Industrie Légère,20736,1869.0,1570.0,Lisboa Norte,2011-10-01
+MT_295,Hôpital / Santé,19192,626.7,526.4,Lisboa Sul,2011-10-01
+MT_296,Établissement Public / École,4172,287.4,241.4,Lisboa Sul,2011-11-01
+MT_297,Établissement Public / École,5080,353.8,297.2,Setúbal,2010-11-01
+MT_298,Industrie Légère,15307,2347.4,1971.8,Faro,2011-05-01
+MT_299,Industrie Légère,37203,1220.8,1025.5,Coimbra,2009-02-01
+MT_300,Établissement Public / École,6618,288.9,242.7,Porto Centro,2010-11-01
+MT_301,Établissement Public / École,6475,264.0,221.8,Braga,2010-08-01
+MT_302,Établissement Public / École,5474,336.5,282.7,Lisboa Sul,2011-08-01
+MT_303,Établissement Public / École,3873,370.2,311.0,Lisboa Sul,2011-10-01
+MT_304,Bureaux / Tertiaire,2470,163.4,137.2,Coimbra,2010-12-01
+MT_305,Bureaux / Tertiaire,2209,168.1,141.2,Lisboa Norte,2011-05-01
+MT_306,Établissement Public / École,3066,236.6,198.8,Coimbra,2008-10-01
+MT_307,Industrie Légère,39417,1743.0,1464.1,Setúbal,2010-04-01
+MT_308,Établissement Public / École,7973,317.2,266.5,Faro,2010-04-01
+MT_309,Hôpital / Santé,18430,499.2,419.4,Lisboa Sul,2010-11-01
+MT_310,Industrie Légère,39758,1614.6,1356.3,Braga,2009-11-01
+MT_311,Établissement Public / École,3795,288.5,242.3,Braga,2008-05-01
+MT_312,Industrie Légère,40841,1252.1,1051.8,Setúbal,2008-10-01
+MT_313,Hôpital / Santé,13977,523.5,439.8,Braga,2009-02-01
+MT_314,Industrie Légère,44806,2563.2,2153.1,Porto Centro,2010-12-01
+MT_315,Bureaux / Tertiaire,2701,184.9,155.3,Lisboa Sul,2009-03-01
+MT_316,Industrie Légère,40772,960.7,807.0,Coimbra,2010-09-01
+MT_317,Industrie Légère,31442,1479.2,1242.6,Porto Centro,2009-05-01
+MT_318,Hôpital / Santé,15894,503.2,422.7,Faro,2010-12-01
+MT_319,Établissement Public / École,5774,216.4,181.7,Faro,2008-08-01
+MT_320,Établissement Public / École,3616,246.3,206.9,Lisboa Sul,2009-11-01
+MT_321,Établissement Public / École,6255,299.0,251.2,Faro,2010-02-01
+MT_322,Établissement Public / École,6232,255.1,214.3,Lisboa Norte,2010-09-01
+MT_323,Industrie Légère,19049,5464.8,4590.4,Setúbal,2010-11-01
+MT_324,Industrie Légère,39543,797.8,670.2,Braga,2010-10-01
+MT_325,Hôpital / Santé,14242,729.8,613.1,Faro,2010-02-01
+MT_326,Hôpital / Santé,19056,623.1,523.4,Lisboa Sul,2011-01-01
+MT_327,Industrie Légère,35301,1315.5,1105.0,Coimbra,2010-10-01
+MT_328,Industrie Légère,22253,3092.6,2597.8,Braga,2008-11-01
+MT_329,Hôpital / Santé,15606,444.5,373.4,Braga,2010-11-01
+MT_330,Établissement Public / École,6344,302.1,253.7,Lisboa Norte,2009-01-01
+MT_331,Hôpital / Santé,8609,564.2,474.0,Porto Centro,2011-02-01
+MT_332,Établissement Public / École,3796,325.2,273.2,Lisboa Sul,2009-07-01
+MT_333,Bureaux / Tertiaire,2858,181.1,152.1,Porto Centro,2011-10-01
+MT_334,Établissement Public / École,4265,260.6,218.9,Setúbal,2008-08-01
+MT_335,Hôpital / Santé,18086,522.7,439.1,Setúbal,2010-01-01
+MT_336,Hôpital / Santé,19309,452.8,380.3,Porto Centro,2009-08-01
+MT_337,Établissement Public / École,6642,319.1,268.1,Lisboa Sul,2010-02-01
+MT_338,Hôpital / Santé,19234,606.1,509.1,Porto Centro,2010-01-01
+MT_339,Industrie Légère,28046,11660.6,9794.9,Porto Centro,2009-02-01
+MT_340,Hôpital / Santé,15450,521.1,437.7,Lisboa Norte,2009-11-01
+MT_341,Industrie Légère,35954,2585.0,2171.4,Coimbra,2008-01-01
+MT_342,Industrie Légère,40781,940.9,790.3,Porto Centro,2009-03-01
+MT_343,Industrie Légère,40787,812.9,682.8,Coimbra,2009-02-01
+MT_344,Hôpital / Santé,17080,745.2,626.0,Lisboa Sul,2009-04-01
+MT_345,Industrie Légère,25766,5543.5,4656.5,Faro,2009-10-01
+MT_346,Industrie Légère,15092,909.0,763.5,Porto Centro,2009-03-01
+MT_347,Bureaux / Tertiaire,3212,110.5,92.8,Porto Centro,2009-02-01
+MT_348,Bureaux / Tertiaire,1105,152.6,128.2,Lisboa Sul,2008-06-01
+MT_349,Hôpital / Santé,11898,686.0,576.2,Coimbra,2010-01-01
+MT_350,Industrie Légère,20709,2269.9,1906.7,Porto Centro,2008-03-01
+MT_351,Industrie Légère,39304,6483.3,5446.0,Setúbal,2008-12-01
+MT_352,Hôpital / Santé,9041,738.9,620.7,Setúbal,2011-06-01
+MT_353,Industrie Légère,31817,1128.1,947.6,Coimbra,2008-08-01
+MT_354,Hôpital / Santé,16254,470.9,395.6,Lisboa Sul,2008-12-01
+MT_355,Industrie Légère,40664,2108.1,1770.8,Faro,2010-08-01
+MT_356,Hôpital / Santé,18540,726.7,610.5,Lisboa Norte,2008-08-01
+MT_357,Industrie Légère,42764,5786.0,4860.2,Setúbal,2011-11-01
+MT_358,Industrie Légère,18537,3242.6,2723.8,Setúbal,2011-02-01
+MT_359,Hôpital / Santé,9323,514.6,432.3,Porto Centro,2009-02-01
+MT_360,Industrie Légère,19135,1740.7,1462.2,Porto Centro,2010-07-01
+MT_361,Industrie Légère,34575,932.4,783.2,Coimbra,2010-08-01
+MT_362,Industrie Légère,31565,238250.0,200130.0,Coimbra,2011-02-01
+MT_363,Industrie Légère,40988,8982.1,7544.9,Braga,2008-11-01
+MT_364,Industrie Légère,36329,11761.4,9879.5,Faro,2009-07-01
+MT_365,Hôpital / Santé,15398,410.7,345.0,Lisboa Sul,2011-06-01
+MT_366,Bureaux / Tertiaire,2857,65.8,55.3,Setúbal,2011-12-01
+MT_367,Industrie Légère,18115,1348.8,1133.0,Porto Centro,2011-06-01
+MT_368,Établissement Public / École,5088,340.2,285.7,Porto Centro,2009-11-01
+MT_369,Industrie Légère,30540,1739.4,1461.1,Lisboa Norte,2008-02-01
+MT_370,Industrie Légère,18054,34459.5,28945.9,Setúbal,2008-12-01
