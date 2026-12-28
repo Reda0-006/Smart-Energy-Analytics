@@ -17,6 +17,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+import pyspark
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import (
     from_json, col, when, window, current_timestamp, round as spark_round, lit
@@ -89,12 +90,22 @@ def main():
     print(f"Destination  : PostgreSQL ({POSTGRES_DB}) / Console Sink")
     print("=" * 70)
 
-    # Initialisation de la SparkSession avec support Kafka
+    # Initialisation de la SparkSession avec le connecteur Kafka correspondant à PySpark
+    spark_version = pyspark.__version__
+    major_ver = int(spark_version.split(".")[0])
+    scala_version = "2.13" if major_ver >= 4 else "2.12"
+    kafka_package = f"org.apache.spark:spark-sql-kafka-0-10_{scala_version}:{spark_version}"
+    print(f"Connecteur   : {kafka_package}")
+
     spark = SparkSession.builder \
         .appName("SmartEnergy_SpeedLayer_Streaming") \
         .master("local[*]") \
+        .config("spark.jars.packages", kafka_package) \
         .config("spark.sql.shuffle.partitions", "4") \
+        .config("spark.ui.enabled", "false") \
         .config("spark.ui.showConsoleProgress", "false") \
+        .config("spark.driver.bindAddress", "127.0.0.1") \
+        .config("spark.driver.host", "127.0.0.1") \
         .getOrCreate()
 
     spark.sparkContext.setLogLevel("WARN")
