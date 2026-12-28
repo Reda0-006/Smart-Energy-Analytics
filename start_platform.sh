@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Smart Energy Analytics - Script de Démarrage Global
+# Smart Energy Analytics - Script de Démarrage Global (1 seule commande)
 # Filière IAD - Reda Saadoune & Anass Lahmar
-# Interface unique : Tower Energy Twin (React/Three.js :3000) + FastAPI (:8000)
+# Lance : Docker (Kafka + PostgreSQL), FastAPI (:8000), Tower 3D (:3000),
+#         Producer IoT et Spark Structured Streaming.
 # =============================================================================
 
 set -e
@@ -15,24 +16,28 @@ if [ ! -f "$BUN_BIN" ]; then
     BUN_BIN="$(which bun || which npm || echo "bun")"
 fi
 
-# Couleurs pour l'affichage console
+# Couleurs
 GREEN='\033[0;32m'
 CYAN='\033[0;36m'
 YELLOW='\033[1;33m'
 RED='\033[0;31m'
-NC='\033[0m' # No Color
+NC='\033[0m'
 
 echo -e "${CYAN}=====================================================================${NC}"
-echo -e "${CYAN}  SMART ENERGY ANALYTICS PLATFORM - GESTION DU DÉPLOIEMENT (IAD)     ${NC}"
+echo -e "${CYAN}  SMART ENERGY ANALYTICS PLATFORM - DÉMARRAGE COMPLET (IAD)          ${NC}"
 echo -e "${CYAN}=====================================================================${NC}"
+
+port_open() {
+    (echo >/dev/tcp/127.0.0.1/"$1") >/dev/null 2>&1
+}
 
 usage() {
     echo "Usage: $0 {start|stop|status|train-ml|stream-test|benchmark}"
     echo ""
     echo "Commandes disponibles :"
-    echo "  start        : Démarre FastAPI (:8000) et Tower Energy Twin (:3000)"
-    echo "  stop         : Arrête tous les serveurs et processus du projet"
-    echo "  status       : Vérifie l'état des ports et services actifs"
+    echo "  start        : Démarre TOUT le projet (Docker, FastAPI, Tower 3D, Streaming)"
+    echo "  stop         : Arrête tous les services et conteneurs du projet"
+    echo "  status       : Vérifie l'état de tous les services"
     echo "  train-ml     : Entraîne les modèles Spark MLlib (Random Forest)"
     echo "  stream-test  : Exécute un test de flux continu (Speed Layer)"
     echo "  benchmark    : Lance le test de scalabilité et de charge (50k msg)"
@@ -41,21 +46,35 @@ usage() {
 
 case "$1" in
     start)
-        echo -e "\n${YELLOW}[1/3] Vérification de l'environnement virtuel (.venv)...${NC}"
+        echo -e "\n${YELLOW}[1/5] Vérification de l'environnement virtuel (.venv)...${NC}"
         if [ ! -d ".venv" ]; then
-            echo -e "${RED}Erreur : .venv introuvable. Veuillez exécuter 'python3 -m venv .venv'.${NC}"
+            echo -e "${RED}Erreur : .venv introuvable. Exécutez 'python3 -m venv .venv && pip install -r requirements.txt'.${NC}"
             exit 1
         fi
         source .venv/bin/activate
 
-        echo -e "${YELLOW}[2/3] Démarrage de l'API REST FastAPI (Port 8000)...${NC}"
+        echo -e "${YELLOW}[2/5] Démarrage de l'infrastructure Docker (Kafka + PostgreSQL)...${NC}"
+        if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+            docker compose up -d
+            echo -e "${GREEN}✓ Docker actif (Kafka :9092, Kafka UI :8080, PostgreSQL :5432)${NC}"
+            # Attendre jusqu'à 15s que Kafka écoute sur 9092
+            for _ in $(seq 1 15); do
+                port_open 9092 && break
+                sleep 1
+            done
+        else
+            echo -e "${YELLOW}⚠ Docker non accessible sans sudo (mode repli local activé).${NC}"
+            echo -e "${YELLOW}  Pour activer Kafka/PostgreSQL : sudo docker compose up -d${NC}"
+        fi
+
+        echo -e "${YELLOW}[3/5] Démarrage de l'API REST FastAPI (Port 8000)...${NC}"
         pkill -f "uvicorn api.main:app" || true
         nohup .venv/bin/uvicorn api.main:app --host 0.0.0.0 --port 8000 > /tmp/fastapi_energy.log 2>&1 < /dev/null &
         disown
         sleep 2
-        echo -e "${GREEN}✓ API active : http://localhost:8000/docs${NC}"
+        echo -e "${GREEN}✓ FastAPI actif : http://localhost:8000/docs${NC}"
 
-        echo -e "${YELLOW}[3/3] Démarrage de Tower Energy Twin React / Three.js (Port 3000)...${NC}"
+        echo -e "${YELLOW}[4/5] Démarrage du Frontend Tower Energy Twin 3D (Port 3000)...${NC}"
         pkill -f "vite dev" || true
         if [ -d "tower-energy-twin-main" ]; then
             cd tower-energy-twin-main
@@ -66,23 +85,44 @@ case "$1" in
             echo -e "${GREEN}✓ Tower Energy Twin actif : http://localhost:3000${NC}"
         fi
 
+        echo -e "${YELLOW}[5/5] Démarrage du Speed Layer (Producer IoT + Spark Streaming)...${NC}"
+        pkill -f "streaming/producer.py" || true
+        pkill -f "streaming/spark_streaming_consumer.py" || true
+        if port_open 9092; then
+            nohup .venv/bin/python streaming/producer.py > /tmp/kafka_producer.log 2>&1 < /dev/null &
+            disown
+            nohup .venv/bin/python streaming/spark_streaming_consumer.py > /tmp/spark_streaming.log 2>&1 < /dev/null &
+            disown
+            echo -e "${GREEN}✓ Producer IoT & Spark Streaming lancés (logs: /tmp/kafka_producer.log, /tmp/spark_streaming.log)${NC}"
+        else
+            echo -e "${YELLOW}⚠ Kafka (:9092) non détecté — Producer et Spark Streaming en attente de Docker.${NC}"
+        fi
+
         echo -e "\n${GREEN}=====================================================================${NC}"
-        echo -e "${GREEN}  PLATEFORME BIG DATA OPÉRATIONNELLE EN DIRECT !                    ${NC}"
-        echo -e "${GREEN}  - Application Principale  : http://localhost:3000                 ${NC}"
-        echo -e "${GREEN}  - API REST & Documentation: http://localhost:8000/docs            ${NC}"
+        echo -e "${GREEN}  PLATEFORME SMART ENERGY ANALYTICS OPÉRATIONNELLE !                 ${NC}"
+        echo -e "${GREEN}  - Application Principale  : http://localhost:3000                  ${NC}"
+        echo -e "${GREEN}  - API REST & Documentation: http://localhost:8000/docs             ${NC}"
+        if port_open 8080; then
+            echo -e "${GREEN}  - Kafka UI                : http://localhost:8080                  ${NC}"
+        fi
         echo -e "${GREEN}=====================================================================${NC}"
         ;;
 
     stop)
-        echo -e "${YELLOW}Arrêt des serveurs en cours...${NC}"
+        echo -e "${YELLOW}Arrêt de tous les services en cours...${NC}"
         pkill -f "uvicorn api.main:app" || true
         pkill -f "vite dev" || true
+        pkill -f "streaming/producer.py" || true
+        pkill -f "streaming/spark_streaming_consumer.py" || true
         pkill -f "streamlit run dashboard/app.py" || true
-        echo -e "${GREEN}✓ Tous les services applicatifs ont été arrêtés.${NC}"
+        if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+            docker compose down || true
+        fi
+        echo -e "${GREEN}✓ Tous les services ont été arrêtés.${NC}"
         ;;
 
     status)
-        echo -e "\n${YELLOW}Vérification des ports et services :${NC}"
+        echo -e "\n${YELLOW}État de tous les services :${NC}"
         echo -n " • Tower Energy Twin (:3000) : "
         if curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/ | grep -q "200"; then
             echo -e "${GREEN}EN LIGNE (HTTP 200)${NC}"
@@ -95,6 +135,34 @@ case "$1" in
             echo -e "${GREEN}EN LIGNE (HTTP 200)${NC}"
         else
             echo -e "${RED}HORS LIGNE${NC}"
+        fi
+
+        echo -n " • Kafka Broker      (:9092) : "
+        if port_open 9092; then
+            echo -e "${GREEN}EN LIGNE${NC}"
+        else
+            echo -e "${YELLOW}HORS LIGNE (Docker requis)${NC}"
+        fi
+
+        echo -n " • PostgreSQL        (:5432) : "
+        if port_open 5432; then
+            echo -e "${GREEN}EN LIGNE${NC}"
+        else
+            echo -e "${YELLOW}HORS LIGNE (Mode fallback local actif)${NC}"
+        fi
+
+        echo -n " • Producer IoT              : "
+        if pgrep -f "streaming/producer.py" >/dev/null 2>&1; then
+            echo -e "${GREEN}EN COURS${NC}"
+        else
+            echo -e "${YELLOW}ARRÊTÉ${NC}"
+        fi
+
+        echo -n " • Spark Streaming           : "
+        if pgrep -f "streaming/spark_streaming_consumer.py" >/dev/null 2>&1; then
+            echo -e "${GREEN}EN COURS${NC}"
+        else
+            echo -e "${YELLOW}ARRÊTÉ${NC}"
         fi
         ;;
 
