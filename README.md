@@ -34,7 +34,9 @@ docker compose up -d
 
 - **Application principale (Jumeau 3D, ML & What-If, Streaming, 370 Compteurs, RGPD)** : `http://localhost:3000`
 - **API REST & Swagger UI** : `http://localhost:8000/docs`
-- **Kafka UI** *(si Docker démarré)* : `http://localhost:8080`
+- **Kafka UI** *(Docker)* : `http://localhost:8080`
+- **Grafana (Monitoring Temps Réel)** *(Docker — `admin` / `admin`)* : `http://localhost:3001`
+- **Apache Airflow (Orchestration DAGs)** *(Docker — `admin` / `admin`)* : `http://localhost:8088`
 
 ### Commandes utiles
 

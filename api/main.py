@@ -13,13 +13,14 @@ Expose les données de la Couche de Service (Serving Layer) :
 import os
 import sys
 import csv
+import json
 import random
 from typing import List, Optional, Dict, Any
 from datetime import datetime
 from dotenv import load_dotenv
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Query, status
+from fastapi import FastAPI, Header, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -580,8 +581,44 @@ def get_benchmarks_summary():
         "avg_latency_ms": 0.1127,
         "anomalies_detected": 2000,
         "detection_rate_pct": 100.0,
-        "architecture": "Lambda (Kafka + Spark Structured Streaming + Spark MLlib + PostgreSQL + FastAPI + R3F)",
+        "architecture": "Lambda + Medallion (Kafka + Debezium + Spark + Airflow + MLflow + Grafana + R3F)",
     }
+
+@app.get("/api/analytics/cube", tags=["Analytics"])
+def get_analytics_cube():
+    """Expose le cube analytique Spark SQL (GROUP BY CUBE) de la couche Gold."""
+    cube_path = os.path.join(DATA_DIR, "lakehouse", "gold", "energy_cube.json")
+    if os.path.exists(cube_path):
+        with open(cube_path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    raise HTTPException(
+        status_code=404,
+        detail="Cube Gold non généré. Exécutez 'python lakehouse/medallion_pipeline.py'.",
+    )
+
+@app.get("/api/quality/report", tags=["Governance"])
+def get_quality_report():
+    """Expose le dernier rapport de validation Great Expectations (couche Silver)."""
+    report_path = os.path.join(DATA_DIR, "lakehouse", "quality_report.json")
+    if os.path.exists(report_path):
+        with open(report_path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    raise HTTPException(
+        status_code=404,
+        detail="Rapport Great Expectations introuvable. Exécutez 'python quality/validate_silver.py'.",
+    )
+
+@app.get("/api/governance/catalog", tags=["Governance"])
+def get_governance_catalog(x_api_key: Optional[str] = Header(default=None)):
+    """Expose le catalogue de métadonnées, lignage et règles de sécurité."""
+    expected_key = os.getenv("API_SECURITY_KEY")
+    if expected_key and x_api_key != expected_key:
+        raise HTTPException(status_code=401, detail="Clé API invalide (header X-API-Key requis).")
+    catalog_path = os.path.join(BASE_DIR, "governance", "metadata_catalog.json")
+    if os.path.exists(catalog_path):
+        with open(catalog_path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    raise HTTPException(status_code=404, detail="Catalogue de métadonnées introuvable.")
 
 if __name__ == "__main__":
     import uvicorn

@@ -1,0 +1,79 @@
+{
+  "catalog_version": "1.0.0",
+  "platform": "Smart Energy Analytics",
+  "architecture": "Lambda + Medallion (Bronze / Silver / Gold)",
+  "owners": ["Reda Saadoune", "Anass Lahmar"],
+  "security": {
+    "api_key_header": "X-API-Key",
+    "pseudonymization": "HMAC-SHA256 + cryptographic salt",
+    "pii_policy": "Zero PII enforced via automated audit & Great Expectations",
+    "retention_ttl_days": 730
+  },
+  "datasets": [
+    {
+      "name": "kafka.smartmeter-events",
+      "layer": "Ingestion (Speed)",
+      "format": "JSON / Apache Kafka",
+      "location": "kafka:29092/smartmeter-events",
+      "classification": "INTERNAL",
+      "upstream": ["IoT Smart Meters Simulator"],
+      "downstream": ["spark.structured_streaming", "postgres.energy_readings_hourly", "postgres.anomalies_detected"]
+    },
+    {
+      "name": "cdc.debezium.postgres",
+      "layer": "Ingestion (CDC)",
+      "format": "JSON / Kafka Connect Debezium",
+      "location": "kafka-connect:8083/connectors/smart-energy-postgres-cdc",
+      "classification": "INTERNAL",
+      "upstream": ["postgres.energy_db (WAL logical)"],
+      "downstream": ["kafka.cdc.energy.*"]
+    },
+    {
+      "name": "lakehouse.bronze.energy_raw",
+      "layer": "Bronze",
+      "format": "Delta / Parquet",
+      "location": "data/lakehouse/bronze/energy_raw",
+      "classification": "INTERNAL",
+      "upstream": ["UCI Electricity Load", "Open-Meteo Lisbon", "Portugal Holidays"],
+      "downstream": ["lakehouse.silver.energy_cleaned"]
+    },
+    {
+      "name": "lakehouse.silver.energy_cleaned",
+      "layer": "Silver",
+      "format": "Delta / Parquet",
+      "location": "data/lakehouse/silver/energy_cleaned",
+      "classification": "PSEUDONYMIZED",
+      "quality_gate": "Great Expectations (8 expectations)",
+      "upstream": ["lakehouse.bronze.energy_raw"],
+      "downstream": ["lakehouse.gold.energy_features", "lakehouse.gold.energy_cube"]
+    },
+    {
+      "name": "lakehouse.gold.energy_cube",
+      "layer": "Gold (Analytics)",
+      "format": "Delta / Parquet + JSON",
+      "location": "data/lakehouse/gold/energy_cube",
+      "classification": "AGGREGATED",
+      "upstream": ["lakehouse.silver.energy_cleaned", "postgres.clients_metadata"],
+      "downstream": ["fastapi:/api/analytics/cube", "grafana", "tower-energy-twin"]
+    },
+    {
+      "name": "lakehouse.gold.energy_features",
+      "layer": "Gold (ML)",
+      "format": "Delta / Parquet",
+      "location": "data/lakehouse/gold/energy_features",
+      "classification": "PSEUDONYMIZED",
+      "upstream": ["lakehouse.silver.energy_cleaned"],
+      "downstream": ["spark_mllib.random_forest", "mlflow.tracking"]
+    },
+    {
+      "name": "postgres.anomalies_detected",
+      "layer": "Serving",
+      "format": "PostgreSQL 15",
+      "location": "postgres:5432/energy_db/anomalies_detected",
+      "classification": "INTERNAL",
+      "upstream": ["spark.structured_streaming", "fastapi:/api/anomalies/simulate"],
+      "downstream": ["fastapi:/api/anomalies", "grafana", "tower-energy-twin"]
+    }
+  ]
+}
+

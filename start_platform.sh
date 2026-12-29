@@ -32,13 +32,14 @@ port_open() {
 }
 
 usage() {
-    echo "Usage: $0 {start|stop|status|train-ml|stream-test|benchmark}"
+    echo "Usage: $0 {start|stop|status|lakehouse|train-ml|stream-test|benchmark}"
     echo ""
     echo "Commandes disponibles :"
     echo "  start        : Démarre TOUT le projet (Docker, FastAPI, Tower 3D, Streaming)"
     echo "  stop         : Arrête tous les services et conteneurs du projet"
     echo "  status       : Vérifie l'état de tous les services"
-    echo "  train-ml     : Entraîne les modèles Spark MLlib (Random Forest)"
+    echo "  lakehouse    : Exécute le pipeline Médaillon (Bronze -> Silver GE -> Gold Cube)"
+    echo "  train-ml     : Entraîne les modèles Spark MLlib (Random Forest + MLflow)"
     echo "  stream-test  : Exécute un test de flux continu (Speed Layer)"
     echo "  benchmark    : Lance le test de scalabilité et de charge (50k msg)"
     exit 1
@@ -89,9 +90,15 @@ case "$1" in
         pkill -f "streaming/producer.py" || true
         pkill -f "streaming/spark_streaming_consumer.py" || true
         if port_open 9092; then
-            nohup .venv/bin/python streaming/producer.py > /tmp/kafka_producer.log 2>&1 < /dev/null &
+            # Créer le topic smartmeter-events s'il n'existe pas encore
+            docker exec smart_energy_kafka kafka-topics --create --if-not-exists \
+                --topic smartmeter-events --bootstrap-server kafka:29092 \
+                --partitions 3 --replication-factor 1 >/dev/null 2>&1 || true
+
+            PYTHONUNBUFFERED=1 nohup .venv/bin/python streaming/producer.py --rate 1.5 --anomaly-prob 0.15 > /tmp/kafka_producer.log 2>&1 < /dev/null &
             disown
-            nohup .venv/bin/python streaming/spark_streaming_consumer.py > /tmp/spark_streaming.log 2>&1 < /dev/null &
+            sleep 2
+            PYTHONUNBUFFERED=1 nohup .venv/bin/python streaming/spark_streaming_consumer.py > /tmp/spark_streaming.log 2>&1 < /dev/null &
             disown
             echo -e "${GREEN}✓ Producer IoT & Spark Streaming lancés (logs: /tmp/kafka_producer.log, /tmp/spark_streaming.log)${NC}"
         else
@@ -104,6 +111,18 @@ case "$1" in
         echo -e "${GREEN}  - API REST & Documentation: http://localhost:8000/docs             ${NC}"
         if port_open 8080; then
             echo -e "${GREEN}  - Kafka UI                : http://localhost:8080                  ${NC}"
+        fi
+        if port_open 3001; then
+            echo -e "${GREEN}  - Grafana (admin/admin)   : http://localhost:3001                  ${NC}"
+        fi
+        if port_open 8088; then
+            echo -e "${GREEN}  - Airflow (admin/admin)   : http://localhost:8088                  ${NC}"
+        fi
+        if port_open 5000; then
+            echo -e "${GREEN}  - MLflow Tracking         : http://localhost:5000                  ${NC}"
+        fi
+        if port_open 8083; then
+            echo -e "${GREEN}  - Kafka Connect (Debezium): http://localhost:8083/connectors       ${NC}"
         fi
         echo -e "${GREEN}=====================================================================${NC}"
         ;;
@@ -151,6 +170,34 @@ case "$1" in
             echo -e "${YELLOW}HORS LIGNE (Mode fallback local actif)${NC}"
         fi
 
+        echo -n " • Grafana           (:3001) : "
+        if port_open 3001; then
+            echo -e "${GREEN}EN LIGNE (http://localhost:3001)${NC}"
+        else
+            echo -e "${YELLOW}HORS LIGNE (Docker requis)${NC}"
+        fi
+
+        echo -n " • Apache Airflow    (:8088) : "
+        if port_open 8088; then
+            echo -e "${GREEN}EN LIGNE (http://localhost:8088)${NC}"
+        else
+            echo -e "${YELLOW}HORS LIGNE (Docker requis)${NC}"
+        fi
+
+        echo -n " • MLflow Tracking   (:5000) : "
+        if port_open 5000; then
+            echo -e "${GREEN}EN LIGNE (http://localhost:5000)${NC}"
+        else
+            echo -e "${YELLOW}HORS LIGNE (Docker requis)${NC}"
+        fi
+
+        echo -n " • Debezium Connect  (:8083) : "
+        if port_open 8083; then
+            echo -e "${GREEN}EN LIGNE (http://localhost:8083)${NC}"
+        else
+            echo -e "${YELLOW}HORS LIGNE (Docker requis)${NC}"
+        fi
+
         echo -n " • Producer IoT              : "
         if pgrep -f "streaming/producer.py" >/dev/null 2>&1; then
             echo -e "${GREEN}EN COURS${NC}"
@@ -164,6 +211,12 @@ case "$1" in
         else
             echo -e "${YELLOW}ARRÊTÉ${NC}"
         fi
+        ;;
+
+    lakehouse)
+        echo -e "\n${YELLOW}Exécution du pipeline Lakehouse Médaillon (Bronze -> Silver GE -> Gold Cube)...${NC}"
+        source .venv/bin/activate
+        python lakehouse/medallion_pipeline.py
         ;;
 
     train-ml)
