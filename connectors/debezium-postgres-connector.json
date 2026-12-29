@@ -1,0 +1,17 @@
+{
+  "name": "smart-energy-postgres-cdc",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "energy_user",
+    "database.password": "energy_password",
+    "database.dbname": "energy_db",
+    "topic.prefix": "cdc.energy",
+    "plugin.name": "pgoutput",
+    "slot.name": "smart_energy_debezium_slot",
+    "table.include.list": "public.clients_metadata,public.anomalies_detected,public.ml_predictions",
+    "snapshot.mode": "initial"
+  }
+}
+

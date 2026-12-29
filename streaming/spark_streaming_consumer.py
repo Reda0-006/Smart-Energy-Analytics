@@ -36,50 +36,54 @@ POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "energy_password")
 
 def write_to_postgres(batch_df, epoch_id):
     """
-    Fonction foreachBatch : Écrit les anomalies et alertes détectées dans PostgreSQL.
-    Si la base n'est pas joignable, les alertes sont affichées sur la console avec un avertissement.
+    Fonction foreachBatch : Persiste toutes les mesures temps réel dans 'energy_readings_hourly'
+    et les anomalies détectées dans 'anomalies_detected' (PostgreSQL).
     """
     if batch_df.isEmpty():
         return
 
+    all_rows = batch_df.collect()
     anomalies_df = batch_df.filter(col("operational_status") != "NORMAL")
-    anomaly_count = anomalies_df.count()
+    anomaly_rows = anomalies_df.collect()
 
-    print(f"\n--- [Batch #{epoch_id}] {batch_df.count()} mesures traitées | {anomaly_count} anomalie(s) détectée(s) ---")
+    print(f"\n--- [Batch #{epoch_id}] {len(all_rows)} mesures traitées | {len(anomaly_rows)} anomalie(s) détectée(s) ---", flush=True)
 
-    if anomaly_count > 0:
-        print("⚠️  ALERTES TEMPS RÉEL DÉTECTÉES PAR SPARK SPEED LAYER :")
-        anomalies_df.select(
-            "timestamp", "client_id", "power_kw", "alert_threshold_kw", "anomaly_type"
-        ).show(truncate=False)
+    try:
+        import psycopg2
+        conn = psycopg2.connect(
+            host=POSTGRES_HOST,
+            port=POSTGRES_PORT,
+            dbname=POSTGRES_DB,
+            user=POSTGRES_USER,
+            password=POSTGRES_PASSWORD,
+            connect_timeout=3
+        )
+        cursor = conn.cursor()
 
-        # Tentative d'écriture dans PostgreSQL
-        try:
-            import psycopg2
-            conn = psycopg2.connect(
-                host=POSTGRES_HOST,
-                port=POSTGRES_PORT,
-                dbname=POSTGRES_DB,
-                user=POSTGRES_USER,
-                password=POSTGRES_PASSWORD,
-                connect_timeout=3
-            )
-            cursor = conn.cursor()
-            
-            rows = anomalies_df.collect()
-            for r in rows:
+        # 1. Insertion des mesures temps réel pour le monitoring Grafana (courbes live)
+        for r in all_rows:
+            cursor.execute("""
+                INSERT INTO energy_readings_hourly
+                (timestamp, client_id, consumption_kw, temperature_c, humidity_pct, is_weekend, is_holiday)
+                VALUES (%s, %s, %s, %s, %s, 0, 0)
+            """, (r["timestamp"], r["client_id"], r["power_kw"], r["temperature_c"], 58.0))
+
+        # 2. Insertion des anomalies critiques détectées
+        if anomaly_rows:
+            print("⚠️  ALERTES TEMPS RÉEL DÉTECTÉES PAR SPARK SPEED LAYER :", flush=True)
+            for r in anomaly_rows:
                 cursor.execute("""
-                    INSERT INTO anomalies_detected 
+                    INSERT INTO anomalies_detected
                     (timestamp, client_id, consumption_kw, alert_threshold_kw, anomaly_type, detected_by, status)
                     VALUES (%s, %s, %s, %s, %s, 'SPARK_SPEED_LAYER', 'ACTIVE')
-                """, (r["timestamp"], r["client_id"], r["power_kw"], r["alert_threshold_kw"], r["anomaly_type"]))
-            
-            conn.commit()
-            cursor.close()
-            conn.close()
-            print(f"✓ {len(rows)} anomalie(s) persistée(s) dans PostgreSQL ('anomalies_detected').")
-        except Exception as e:
-            print(f"[Info] Base PostgreSQL non joignable ({e}). Les alertes restent conservées en mémoire/console.")
+                """, (r["timestamp"], r["client_id"], r["power_kw"], r["alert_threshold_kw"], r["detected_anomaly_type"]))
+
+        conn.commit()
+        cursor.close()
+        conn.close()
+        print(f"✓ {len(all_rows)} mesure(s) et {len(anomaly_rows)} anomalie(s) persistées dans PostgreSQL.", flush=True)
+    except Exception as e:
+        print(f"[Info] Base PostgreSQL non joignable ({e}). Les alertes restent conservées en console.", flush=True)
 
 def main():
     print("=" * 70)

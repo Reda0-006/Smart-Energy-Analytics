@@ -1,0 +1,19 @@
+apiVersion: 1
+
+datasources:
+  - name: SmartEnergyPostgres
+    uid: smart_energy_postgres
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: postgres:5432
+    user: energy_user
+    secureJsonData:
+      password: energy_password
+    jsonData:
+      database: energy_db
+      sslmode: disable
+      postgresVersion: 1500
+      timescaledb: false
+    isDefault: true
+    editable: true
+

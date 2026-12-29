@@ -156,9 +156,10 @@ def main():
             # Envoi Kafka ou affichage console
             if not args.dry_run and producer:
                 producer.send(args.topic, value=msg)
-                print(f"{badge} {msg['timestamp']} | {msg['client_id']} -> {msg['power_kw']:>6.2f} kW (Seuil: {msg['alert_threshold_kw']} kW) -> Kafka")
+                producer.flush(timeout=2)
+                print(f"{badge} {msg['timestamp']} | {msg['client_id']} -> {msg['power_kw']:>6.2f} kW (Seuil: {msg['alert_threshold_kw']} kW) -> Kafka", flush=True)
             else:
-                print(f"{badge} {msg['timestamp']} | {msg['client_id']} -> {msg['power_kw']:>6.2f} kW (Tension: {msg['voltage_v']} V)")
+                print(f"{badge} {msg['timestamp']} | {msg['client_id']} -> {msg['power_kw']:>6.2f} kW (Tension: {msg['voltage_v']} V)", flush=True)
 
             sent_count += 1
             if args.max_events > 0 and sent_count >= args.max_events:

@@ -1,0 +1,579 @@
+{
+  "uid": "smart-energy-realtime",
+  "title": "Smart Energy Analytics — Centre de Supervision Big Data (NOC)",
+  "description": "Architecture Lambda : Speed Layer (Kafka + Spark Streaming), Batch Layer (Spark MLlib Random Forest) & Serving Layer (PostgreSQL)",
+  "tags": ["big-data", "smart-energy", "lambda", "kafka", "spark-mllib", "noc"],
+  "style": "dark",
+  "timezone": "browser",
+  "editable": true,
+  "graphTooltip": 1,
+  "schemaVersion": 39,
+  "version": 3,
+  "refresh": "5s",
+  "time": { "from": "now-6h", "to": "now" },
+  "templating": {
+    "list": [
+      {
+        "name": "region",
+        "label": "Région",
+        "type": "query",
+        "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+        "query": "SELECT DISTINCT region FROM clients_metadata ORDER BY region;",
+        "refresh": 1,
+        "includeAll": true,
+        "multi": true,
+        "current": { "text": "All", "value": "$__all" }
+      },
+      {
+        "name": "client_type",
+        "label": "Type Bâtiment",
+        "type": "query",
+        "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+        "query": "SELECT DISTINCT client_type FROM clients_metadata ORDER BY client_type;",
+        "refresh": 1,
+        "includeAll": true,
+        "multi": true,
+        "current": { "text": "All", "value": "$__all" }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 100,
+      "type": "row",
+      "title": "1. INDICATEURS CLÉS & ÉTAT GLOBAL DU RÉSEAU",
+      "gridPos": { "x": 0, "y": 0, "w": 24, "h": 1 },
+      "collapsed": false
+    },
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Parc Compteurs Filtré",
+      "gridPos": { "x": 0, "y": 1, "w": 4, "h": 4 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT COUNT(*) AS compteurs FROM clients_metadata WHERE region IN ($region) AND client_type IN ($client_type);",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "options": { "graphMode": "none", "colorMode": "background_solid", "textMode": "value" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "#1d4ed8", "value": null }] }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Alertes Actives (Speed Layer)",
+      "gridPos": { "x": 4, "y": 1, "w": 4, "h": 4 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT COUNT(*) AS alertes FROM anomalies_detected WHERE status = 'ACTIVE';",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "options": { "graphMode": "area", "colorMode": "background_solid", "textMode": "value" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "#15803d", "value": null },
+              { "color": "#d97706", "value": 1 },
+              { "color": "#dc2626", "value": 5 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Puissance Moyenne Live",
+      "gridPos": { "x": 8, "y": 1, "w": 4, "h": 4 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT ROUND(COALESCE(AVG(consumption_kw), 0)::numeric, 1) AS avg_kw FROM energy_readings_hourly WHERE timestamp >= NOW() - INTERVAL '6 hours';",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "options": { "graphMode": "area", "colorMode": "value" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "kwatt",
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "#22c55e", "value": null },
+              { "color": "#f59e0b", "value": 65 },
+              { "color": "#ef4444", "value": 120 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Pic Maximal Observé (6h)",
+      "gridPos": { "x": 12, "y": 1, "w": 4, "h": 4 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT ROUND(COALESCE(MAX(consumption_kw), 0)::numeric, 1) AS peak_kw FROM energy_readings_hourly WHERE timestamp >= NOW() - INTERVAL '6 hours';",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "options": { "graphMode": "none", "colorMode": "value" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "kwatt",
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "#38bdf8", "value": null },
+              { "color": "#f59e0b", "value": 150 },
+              { "color": "#ef4444", "value": 250 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "gauge",
+      "title": "Charge Réseau (% Seuil)",
+      "gridPos": { "x": 16, "y": 1, "w": 4, "h": 4 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT ROUND(LEAST(100, GREATEST(0, (AVG(e.consumption_kw) / NULLIF(AVG(c.alert_threshold_kw), 0)) * 100))::numeric, 1) AS charge_pct FROM energy_readings_hourly e JOIN clients_metadata c ON e.client_id = c.client_id WHERE e.timestamp >= NOW() - INTERVAL '6 hours';",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "options": { "showThresholdLabels": false, "showThresholdMarkers": true },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "#22c55e", "value": null },
+              { "color": "#f59e0b", "value": 65 },
+              { "color": "#ef4444", "value": 85 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "gauge",
+      "title": "Fiabilité IA (Spark MLlib)",
+      "gridPos": { "x": 20, "y": 1, "w": 4, "h": 4 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT ROUND(GREATEST(0, LEAST(100, 100 - COALESCE(AVG(absolute_error_mae), 4.0)))::numeric, 1) AS fiabilite_pct FROM ml_predictions;",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "options": { "showThresholdLabels": false, "showThresholdMarkers": true },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "#ef4444", "value": null },
+              { "color": "#f59e0b", "value": 75 },
+              { "color": "#10b981", "value": 88 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 101,
+      "type": "row",
+      "title": "2. SPEED LAYER — FLUX IOT TEMPS RÉEL (APACHE KAFKA → SPARK STRUCTURED STREAMING)",
+      "gridPos": { "x": 0, "y": 5, "w": 24, "h": 1 },
+      "collapsed": false
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Télémétrie Temps Réel : Puissance Moyenne, Pics & Température Extérieure (Double Axe)",
+      "gridPos": { "x": 0, "y": 6, "w": 16, "h": 9 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT date_trunc('minute', timestamp) AS time, ROUND(AVG(consumption_kw)::numeric, 2) AS \"Puissance Moyenne (kW)\", ROUND(MAX(consumption_kw)::numeric, 2) AS \"Pic Instantané (kW)\", ROUND(MIN(consumption_kw)::numeric, 2) AS \"Plancher (kW)\", ROUND(AVG(temperature_c)::numeric, 1) AS \"Température (°C)\" FROM energy_readings_hourly WHERE timestamp >= NOW() - INTERVAL '6 hours' GROUP BY 1 ORDER BY 1;",
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["min", "mean", "max", "lastNotNull"] },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "kwatt",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 200 }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 20,
+            "gradientMode": "opacity",
+            "spanNulls": true,
+            "thresholdsStyle": { "mode": "dashed" }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Puissance Moyenne (kW)" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "#38bdf8" } }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Pic Instantané (kW)" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#f43f5e" } },
+              { "id": "custom.fillOpacity", "value": 8 }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Plancher (kW)" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#22c55e" } },
+              { "id": "custom.lineStyle", "value": { "fill": "dot", "dash": [2, 4] } },
+              { "id": "custom.fillOpacity", "value": 0 }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Température (°C)" },
+            "properties": [
+              { "id": "unit", "value": "celsius" },
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#fb923c" } },
+              { "id": "custom.axisPlacement", "value": "right" },
+              { "id": "custom.fillOpacity", "value": 0 },
+              { "id": "custom.lineWidth", "value": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "bargauge",
+      "title": "Top 8 Compteurs les Plus Énergivores (Live LCD)",
+      "gridPos": { "x": 16, "y": 6, "w": 8, "h": 9 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT e.client_id || ' (' || c.client_type || ')' AS compteur, ROUND(AVG(e.consumption_kw)::numeric, 1) AS kw FROM energy_readings_hourly e JOIN clients_metadata c ON e.client_id = c.client_id WHERE e.timestamp >= NOW() - INTERVAL '6 hours' GROUP BY 1 ORDER BY kw DESC LIMIT 8;",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "lcd",
+        "valueMode": "color",
+        "showUnfilled": true,
+        "reduceOptions": { "values": true, "calcs": ["lastNotNull"], "fields": "" }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "kwatt",
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "#22c55e", "value": null },
+              { "color": "#f59e0b", "value": 60 },
+              { "color": "#ef4444", "value": 120 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 102,
+      "type": "row",
+      "title": "3. BATCH LAYER & DATA SCIENCE — SPARK MLLIB RANDOM FOREST & CORRÉLATIONS",
+      "gridPos": { "x": 0, "y": 15, "w": 24, "h": 1 },
+      "collapsed": false
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Prédiction IA : Consommation Réelle vs RandomForest & Résidu MAE (kW)",
+      "gridPos": { "x": 0, "y": 16, "w": 12, "h": 8 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT target_timestamp AS time, ROUND(AVG(actual_consumption_kw)::numeric, 2) AS \"Réel Mesuré (kW)\", ROUND(AVG(predicted_consumption_kw)::numeric, 2) AS \"Prédit RandomForest (kW)\", ROUND(AVG(absolute_error_mae)::numeric, 2) AS \"Erreur MAE (kW)\" FROM ml_predictions GROUP BY 1 ORDER BY 1;",
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["mean", "max"] },
+        "tooltip": { "mode": "multi" }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "kwatt",
+          "custom": { "drawStyle": "line", "lineInterpolation": "smooth", "lineWidth": 2, "fillOpacity": 15 }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Réel Mesuré (kW)" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "#f59e0b" } }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Prédit RandomForest (kW)" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#10b981" } },
+              { "id": "custom.lineStyle", "value": { "fill": "dash", "dash": [6, 4] } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Erreur MAE (kW)" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#a855f7" } },
+              { "id": "custom.drawStyle", "value": "bars" },
+              { "id": "custom.fillOpacity", "value": 45 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "xychart",
+      "title": "Nuage de Points : Corrélation Température (°C) vs Consommation (kW)",
+      "gridPos": { "x": 12, "y": 16, "w": 6, "h": 8 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT temperature_c AS \"Température (°C)\", consumption_kw AS \"Consommation (kW)\" FROM energy_readings_hourly WHERE temperature_c IS NOT NULL ORDER BY timestamp DESC LIMIT 200;",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "seriesMapping": "auto",
+        "dims": { "x": "Température (°C)" },
+        "legend": { "displayMode": "hidden" },
+        "series": [
+          {
+            "name": "Mesures IoT",
+            "x": "Température (°C)",
+            "y": "Consommation (kW)",
+            "show": "points",
+            "pointSize": { "fixed": 6 },
+            "pointColor": { "fixed": "#38bdf8" }
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "histogram",
+      "title": "Distribution Statistique des Erreurs MAE (kW)",
+      "gridPos": { "x": 18, "y": 16, "w": 6, "h": 8 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT absolute_error_mae AS \"Erreur MAE (kW)\" FROM ml_predictions;",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "bucketCount": 12,
+        "combine": false,
+        "legend": { "displayMode": "hidden" }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "fixed", "fixedColor": "#8b5cf6" },
+          "custom": { "fillOpacity": 75, "gradientMode": "hue" }
+        }
+      }
+    },
+    {
+      "id": 103,
+      "type": "row",
+      "title": "4. ANOMALIES CRITIQUES & ANALYSE GÉOGRAPHIQUE (SERVING LAYER)",
+      "gridPos": { "x": 0, "y": 24, "w": 24, "h": 1 },
+      "collapsed": false
+    },
+    {
+      "id": 12,
+      "type": "piechart",
+      "title": "Répartition des Anomalies par Typologie",
+      "gridPos": { "x": 0, "y": 25, "w": 7, "h": 8 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT anomaly_type AS metric, COUNT(*) AS value FROM anomalies_detected GROUP BY anomaly_type ORDER BY value DESC;",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "pieType": "donut",
+        "reduceOptions": { "values": true, "calcs": ["lastNotNull"], "fields": "" },
+        "legend": { "displayMode": "table", "placement": "bottom", "values": ["value", "percent"] },
+        "displayLabels": ["percent"]
+      }
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Chronologie des Pics d'Anomalies vs Seuils Critiques (kW)",
+      "gridPos": { "x": 7, "y": 25, "w": 9, "h": 8 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT timestamp AS time, consumption_kw AS \"Mesure Anormale (kW)\", alert_threshold_kw AS \"Seuil Critique (kW)\" FROM anomalies_detected ORDER BY timestamp DESC LIMIT 60;",
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "kwatt",
+          "custom": { "drawStyle": "bars", "fillOpacity": 70, "barWidthFactor": 0.55 }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Mesure Anormale (kW)" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "#ef4444" } }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Seuil Critique (kW)" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#facc15" } },
+              { "id": "custom.drawStyle", "value": "line" },
+              { "id": "custom.lineWidth", "value": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "barchart",
+      "title": "Puissance Contractuelle & Seuil par Type de Bâtiment",
+      "gridPos": { "x": 16, "y": 25, "w": 8, "h": 8 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT client_type, ROUND(AVG(contracted_power_kw)::numeric, 1) AS \"Puissance Moy. (kW)\", ROUND(AVG(alert_threshold_kw)::numeric, 1) AS \"Seuil Alerte (kW)\" FROM clients_metadata WHERE region IN ($region) AND client_type IN ($client_type) GROUP BY client_type ORDER BY 2 DESC;",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "showValue": "always",
+        "legend": { "displayMode": "list", "placement": "bottom" }
+      }
+    },
+    {
+      "id": 15,
+      "type": "table",
+      "title": "Journal Temps Réel des Alertes Critiques (Jauges & Statuts Colorés)",
+      "gridPos": { "x": 0, "y": 33, "w": 24, "h": 8 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "smart_energy_postgres" },
+      "targets": [
+        {
+          "rawSql": "SELECT id, timestamp AS \"Horodatage\", client_id AS \"Compteur\", consumption_kw AS \"Mesure (kW)\", alert_threshold_kw AS \"Seuil (kW)\", anomaly_type AS \"Type d'Anomalie\", detected_by AS \"Moteur\", status AS \"Statut\" FROM anomalies_detected ORDER BY timestamp DESC LIMIT 30;",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [{ "displayName": "Horodatage", "desc": true }]
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Mesure (kW)" },
+            "properties": [
+              { "id": "unit", "value": "kwatt" },
+              { "id": "custom.cellOptions", "value": { "type": "gauge", "mode": "gradient" } },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "color": "#22c55e", "value": null },
+                    { "color": "#f59e0b", "value": 80 },
+                    { "color": "#ef4444", "value": 150 }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Statut" },
+            "properties": [
+              { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "ACTIVE": { "color": "red", "text": "ACTIVE" },
+                      "ACKNOWLEDGED": { "color": "green", "text": "ACQUITTÉE" },
+                      "RESOLVED": { "color": "blue", "text": "RÉSOLUE" }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
