@@ -179,6 +179,36 @@ def main():
     export_df.write.mode("overwrite").parquet(batch_output_parquet)
     print(f"Prédictions batch exportées dans : {batch_output_parquet}")
 
+    # Suivi MLOps via MLflow (serveur :5000 ou local ./mlruns)
+    try:
+        import mlflow
+        tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "http://localhost:5000")
+        mlflow.set_tracking_uri(tracking_uri)
+        mlflow.set_experiment("smart-energy-spark-mllib")
+        with mlflow.start_run(run_name="random_forest_batch_pipeline"):
+            mlflow.log_params({
+                "regressor": "RandomForestRegressor",
+                "classifier": "RandomForestClassifier",
+                "num_trees": 25,
+                "max_depth": 8,
+                "train_split": 0.8,
+                "features_count": len(feature_cols),
+                "dataset_rows": total_records,
+            })
+            mlflow.log_metrics({
+                "reg_mae_kw": round(float(mae_val), 4),
+                "reg_rmse_kw": round(float(rmse_val), 4),
+                "reg_r2": round(float(r2_val), 4),
+                "clf_precision": round(float(prec_val), 4),
+                "clf_recall": round(float(rec_val), 4),
+                "clf_f1": round(float(f1_val), 4),
+                "reg_train_time_s": round(float(reg_train_time), 2),
+                "clf_train_time_s": round(float(clf_train_time), 2),
+            })
+        print(f"Expérience enregistrée dans MLflow ({tracking_uri}).")
+    except Exception as e:
+        print(f"[Info] MLflow non joignable ({e}), métriques conservées localement.")
+
     # =========================================================================
     # BILAN FINAL DES MÉTRIQUES (CONFORME À LA FICHE IAD)
     # =========================================================================

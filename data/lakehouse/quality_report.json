@@ -1,0 +1,60 @@
+{
+  "dataset": "silver.energy_cleaned",
+  "engine": "great_expectations 1.25.0",
+  "evaluated_at": "2026-12-28T23:38:22.486014+00:00",
+  "rows_validated": 50000,
+  "expectations_total": 8,
+  "expectations_passed": 8,
+  "success_rate_pct": 100.0,
+  "overall_success": true,
+  "details": [
+    {
+      "expectation": "ExpectColumnValuesToNotBeNull",
+      "column": "client_id",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "ExpectColumnValuesToNotBeNull",
+      "column": "timestamp",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "ExpectColumnValuesToNotBeNull",
+      "column": "consumption_kw",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "ExpectColumnValuesToBeBetween",
+      "column": "consumption_kw",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "ExpectColumnValuesToBeBetween",
+      "column": "temperature_c",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "ExpectColumnValuesToBeBetween",
+      "column": "humidity_pct",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "ExpectColumnValuesToBeInSet",
+      "column": "is_weekend",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "ExpectColumnValuesToBeInSet",
+      "column": "is_anomaly",
+      "success": true,
+      "unexpected_count": 0
+    }
+  ]
+}

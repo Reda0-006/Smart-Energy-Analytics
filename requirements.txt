@@ -1,6 +1,10 @@
 # Core Big Data & Streaming
-pyspark==3.5.1
+pyspark==4.3.0
 kafka-python==2.0.2
+
+# Quality & MLOps
+great-expectations>=1.0.0
+mlflow-skinny>=2.14.0
 
 # Database & Serving Layer
 psycopg2-binary==2.9.9

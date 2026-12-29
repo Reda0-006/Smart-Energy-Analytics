@@ -1,0 +1,372 @@
+{
+  "generated_at": "2026-12-28T23:38:33.953683+00:00",
+  "storage_format": "parquet",
+  "dimensions": [
+    "region",
+    "client_type",
+    "day_segment"
+  ],
+  "cells_count": 36,
+  "rows": [
+    {
+      "region": "ALL_REGIONS",
+      "client_type": "ALL_TYPES",
+      "day_segment": "ALL_DAYS",
+      "readings_count": 262020,
+      "avg_consumption_kw": 40.16,
+      "max_consumption_kw": 894.31,
+      "total_consumption_kw": 10521633.23,
+      "anomaly_count": 5152
+    },
+    {
+      "region": "ALL_REGIONS",
+      "client_type": "ALL_TYPES",
+      "day_segment": "WEEKDAY",
+      "readings_count": 187200,
+      "avg_consumption_kw": 39.87,
+      "max_consumption_kw": 894.31,
+      "total_consumption_kw": 7462875.32,
+      "anomaly_count": 3685
+    },
+    {
+      "region": "Lisboa Norte",
+      "client_type": "ALL_TYPES",
+      "day_segment": "ALL_DAYS",
+      "readings_count": 157212,
+      "avg_consumption_kw": 40.41,
+      "max_consumption_kw": 894.31,
+      "total_consumption_kw": 6353373.31,
+      "anomaly_count": 3037
+    },
+    {
+      "region": "Lisboa Norte",
+      "client_type": "ALL_TYPES",
+      "day_segment": "WEEKDAY",
+      "readings_count": 112320,
+      "avg_consumption_kw": 39.77,
+      "max_consumption_kw": 894.31,
+      "total_consumption_kw": 4467483.58,
+      "anomaly_count": 2175
+    },
+    {
+      "region": "ALL_REGIONS",
+      "client_type": "Commerce",
+      "day_segment": "ALL_DAYS",
+      "readings_count": 104808,
+      "avg_consumption_kw": 16.8,
+      "max_consumption_kw": 183.52,
+      "total_consumption_kw": 1761184.59,
+      "anomaly_count": 1978
+    },
+    {
+      "region": "ALL_REGIONS",
+      "client_type": "Bureaux / Tertiaire",
+      "day_segment": "ALL_DAYS",
+      "readings_count": 104808,
+      "avg_consumption_kw": 26.58,
+      "max_consumption_kw": 446.09,
+      "total_consumption_kw": 2786315.28,
+      "anomaly_count": 2065
+    },
+    {
+      "region": "ALL_REGIONS",
+      "client_type": "Bureaux / Tertiaire",
+      "day_segment": "WEEKDAY",
+      "readings_count": 74880,
+      "avg_consumption_kw": 26.9,
+      "max_consumption_kw": 446.09,
+      "total_consumption_kw": 2014557.91,
+      "anomaly_count": 1462
+    },
+    {
+      "region": "ALL_REGIONS",
+      "client_type": "Commerce",
+      "day_segment": "WEEKDAY",
+      "readings_count": 74880,
+      "avg_consumption_kw": 16.89,
+      "max_consumption_kw": 178.59,
+      "total_consumption_kw": 1265032.48,
+      "anomaly_count": 1437
+    },
+    {
+      "region": "ALL_REGIONS",
+      "client_type": "ALL_TYPES",
+      "day_segment": "WEEKEND",
+      "readings_count": 74820,
+      "avg_consumption_kw": 40.88,
+      "max_consumption_kw": 734.15,
+      "total_consumption_kw": 3058757.91,
+      "anomaly_count": 1467
+    },
+    {
+      "region": "ALL_REGIONS",
+      "client_type": "Établissement Public / École",
+      "day_segment": "ALL_DAYS",
+      "readings_count": 52404,
+      "avg_consumption_kw": 114.0,
+      "max_consumption_kw": 894.31,
+      "total_consumption_kw": 5974133.37,
+      "anomaly_count": 1109
+    },
+    {
+      "region": "Coimbra",
+      "client_type": "Bureaux / Tertiaire",
+      "day_segment": "ALL_DAYS",
+      "readings_count": 52404,
+      "avg_consumption_kw": 51.12,
+      "max_consumption_kw": 446.09,
+      "total_consumption_kw": 2678859.45,
+      "anomaly_count": 1056
+    },
+    {
+      "region": "Lisboa Norte",
+      "client_type": "Bureaux / Tertiaire",
+      "day_segment": "ALL_DAYS",
+      "readings_count": 52404,
+      "avg_consumption_kw": 2.05,
+      "max_consumption_kw": 19.33,
+      "total_consumption_kw": 107455.83,
+      "anomaly_count": 1009
+    },
+    {
+      "region": "Lisboa Norte",
+      "client_type": "Établissement Public / École",
+      "day_segment": "ALL_DAYS",
+      "readings_count": 52404,
+      "avg_consumption_kw": 114.0,
+      "max_consumption_kw": 894.31,
+      "total_consumption_kw": 5974133.37,
+      "anomaly_count": 1109
+    },
+    {
+      "region": "Lisboa Sul",
+      "client_type": "Commerce",
+      "day_segment": "ALL_DAYS",
+      "readings_count": 52404,
+      "avg_consumption_kw": 28.42,
+      "max_consumption_kw": 183.52,
+      "total_consumption_kw": 1489400.47,
+      "anomaly_count": 1059
+    },
+    {
+      "region": "Lisboa Norte",
+      "client_type": "Commerce",
+      "day_segment": "ALL_DAYS",
+      "readings_count": 52404,
+      "avg_consumption_kw": 5.19,
+      "max_consumption_kw": 89.43,
+      "total_consumption_kw": 271784.12,
+      "anomaly_count": 919
+    },
+    {
+      "region": "Lisboa Sul",
+      "client_type": "ALL_TYPES",
+      "day_segment": "ALL_DAYS",
+      "readings_count": 52404,
+      "avg_consumption_kw": 28.42,
+      "max_consumption_kw": 183.52,
+      "total_consumption_kw": 1489400.47,
+      "anomaly_count": 1059
+    },
+    {
+      "region": "Coimbra",
+      "client_type": "ALL_TYPES",
+      "day_segment": "ALL_DAYS",
+      "readings_count": 52404,
+      "avg_consumption_kw": 51.12,
+      "max_consumption_kw": 446.09,
+      "total_consumption_kw": 2678859.45,
+      "anomaly_count": 1056
+    },
+    {
+      "region": "Lisboa Norte",
+      "client_type": "ALL_TYPES",
+      "day_segment": "WEEKEND",
+      "readings_count": 44892,
+      "avg_consumption_kw": 42.01,
+      "max_consumption_kw": 734.15,
+      "total_consumption_kw": 1885889.73,
+      "anomaly_count": 862
+    },
+    {
+      "region": "Coimbra",
+      "client_type": "ALL_TYPES",
+      "day_segment": "WEEKDAY",
+      "readings_count": 37440,
+      "avg_consumption_kw": 51.77,
+      "max_consumption_kw": 446.09,
+      "total_consumption_kw": 1938245.79,
+      "anomaly_count": 742
+    },
+    {
+      "region": "Lisboa Norte",
+      "client_type": "Bureaux / Tertiaire",
+      "day_segment": "WEEKDAY",
+      "readings_count": 37440,
+      "avg_consumption_kw": 2.04,
+      "max_consumption_kw": 19.07,
+      "total_consumption_kw": 76312.13,
+      "anomaly_count": 720
+    },
+    {
+      "region": "Lisboa Sul",
+      "client_type": "Commerce",
+      "day_segment": "WEEKDAY",
+      "readings_count": 37440,
+      "avg_consumption_kw": 28.24,
+      "max_consumption_kw": 178.59,
+      "total_consumption_kw": 1057145.96,
+      "anomaly_count": 768
+    },
+    {
+      "region": "Lisboa Norte",
+      "client_type": "Établissement Public / École",
+      "day_segment": "WEEKDAY",
+      "readings_count": 37440,
+      "avg_consumption_kw": 111.73,
+      "max_consumption_kw": 894.31,
+      "total_consumption_kw": 4183284.93,
+      "anomaly_count": 786
+    },
+    {
+      "region": "Lisboa Sul",
+      "client_type": "ALL_TYPES",
+      "day_segment": "WEEKDAY",
+      "readings_count": 37440,
+      "avg_consumption_kw": 28.24,
+      "max_consumption_kw": 178.59,
+      "total_consumption_kw": 1057145.96,
+      "anomaly_count": 768
+    },
+    {
+      "region": "ALL_REGIONS",
+      "client_type": "Établissement Public / École",
+      "day_segment": "WEEKDAY",
+      "readings_count": 37440,
+      "avg_consumption_kw": 111.73,
+      "max_consumption_kw": 894.31,
+      "total_consumption_kw": 4183284.93,
+      "anomaly_count": 786
+    },
+    {
+      "region": "Lisboa Norte",
+      "client_type": "Commerce",
+      "day_segment": "WEEKDAY",
+      "readings_count": 37440,
+      "avg_consumption_kw": 5.55,
+      "max_consumption_kw": 89.43,
+      "total_consumption_kw": 207886.52,
+      "anomaly_count": 669
+    },
+    {
+      "region": "Coimbra",
+      "client_type": "Bureaux / Tertiaire",
+      "day_segment": "WEEKDAY",
+      "readings_count": 37440,
+      "avg_consumption_kw": 51.77,
+      "max_consumption_kw": 446.09,
+      "total_consumption_kw": 1938245.79,
+      "anomaly_count": 742
+    },
+    {
+      "region": "ALL_REGIONS",
+      "client_type": "Bureaux / Tertiaire",
+      "day_segment": "WEEKEND",
+      "readings_count": 29928,
+      "avg_consumption_kw": 25.79,
+      "max_consumption_kw": 320.34,
+      "total_consumption_kw": 771757.36,
+      "anomaly_count": 603
+    },
+    {
+      "region": "ALL_REGIONS",
+      "client_type": "Commerce",
+      "day_segment": "WEEKEND",
+      "readings_count": 29928,
+      "avg_consumption_kw": 16.58,
+      "max_consumption_kw": 183.52,
+      "total_consumption_kw": 496152.11,
+      "anomaly_count": 541
+    },
+    {
+      "region": "Lisboa Sul",
+      "client_type": "ALL_TYPES",
+      "day_segment": "WEEKEND",
+      "readings_count": 14964,
+      "avg_consumption_kw": 28.89,
+      "max_consumption_kw": 183.52,
+      "total_consumption_kw": 432254.51,
+      "anomaly_count": 291
+    },
+    {
+      "region": "Lisboa Norte",
+      "client_type": "Bureaux / Tertiaire",
+      "day_segment": "WEEKEND",
+      "readings_count": 14964,
+      "avg_consumption_kw": 2.08,
+      "max_consumption_kw": 19.33,
+      "total_consumption_kw": 31143.7,
+      "anomaly_count": 289
+    },
+    {
+      "region": "Lisboa Sul",
+      "client_type": "Commerce",
+      "day_segment": "WEEKEND",
+      "readings_count": 14964,
+      "avg_consumption_kw": 28.89,
+      "max_consumption_kw": 183.52,
+      "total_consumption_kw": 432254.51,
+      "anomaly_count": 291
+    },
+    {
+      "region": "Lisboa Norte",
+      "client_type": "Établissement Public / École",
+      "day_segment": "WEEKEND",
+      "readings_count": 14964,
+      "avg_consumption_kw": 119.68,
+      "max_consumption_kw": 734.15,
+      "total_consumption_kw": 1790848.43,
+      "anomaly_count": 323
+    },
+    {
+      "region": "ALL_REGIONS",
+      "client_type": "Établissement Public / École",
+      "day_segment": "WEEKEND",
+      "readings_count": 14964,
+      "avg_consumption_kw": 119.68,
+      "max_consumption_kw": 734.15,
+      "total_consumption_kw": 1790848.43,
+      "anomaly_count": 323
+    },
+    {
+      "region": "Coimbra",
+      "client_type": "ALL_TYPES",
+      "day_segment": "WEEKEND",
+      "readings_count": 14964,
+      "avg_consumption_kw": 49.49,
+      "max_consumption_kw": 320.34,
+      "total_consumption_kw": 740613.66,
+      "anomaly_count": 314
+    },
+    {
+      "region": "Coimbra",
+      "client_type": "Bureaux / Tertiaire",
+      "day_segment": "WEEKEND",
+      "readings_count": 14964,
+      "avg_consumption_kw": 49.49,
+      "max_consumption_kw": 320.34,
+      "total_consumption_kw": 740613.66,
+      "anomaly_count": 314
+    },
+    {
+      "region": "Lisboa Norte",
+      "client_type": "Commerce",
+      "day_segment": "WEEKEND",
+      "readings_count": 14964,
+      "avg_consumption_kw": 4.27,
+      "max_consumption_kw": 77.82,
+      "total_consumption_kw": 63897.6,
+      "anomaly_count": 250
+    }
+  ]
+}
